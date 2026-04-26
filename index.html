@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FunctionDevs - HTML Game Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;family=Outfit:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      font-family: 'Outfit', sans-serif;
+    }
+    
+    .mono {
+      font-family: 'Space Mono', monospace;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(0, 255, 136, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(0, 255, 136, 0.6); }
+    }
+    
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+    
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+    
+    @keyframes slide-up {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes gradient-shift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .float-animation {
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    .float-animation-delayed {
+      animation: float 6s ease-in-out infinite 2s;
+    }
+    
+    .pulse-glow {
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+    
+    .slide-up {
+      animation: slide-up 0.8s ease-out forwards;
+    }
+    
+    .slide-up-delay-1 {
+      animation: slide-up 0.8s ease-out 0.2s forwards;
+      opacity: 0;
+    }
+    
+    .slide-up-delay-2 {
+      animation: slide-up 0.8s ease-out 0.4s forwards;
+      opacity: 0;
+    }
+    
+    .slide-up-delay-3 {
+      animation: slide-up 0.8s ease-out 0.6s forwards;
+      opacity: 0;
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(-45deg, #0a0a0f, #1a1a2e, #0f3460, #0a0a0f);
+      background-size: 400% 400%;
+      animation: gradient-shift 15s ease infinite;
+    }
+    
+    .code-line::after {
+      content: '|';
+      animation: blink 1s step-end infinite;
+    }
+    
+    .game-card:hover {
+      transform: translateY(-10px) scale(1.02);
+    }
+    
+    .grid-pattern {
+      background-image: 
+        linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app-wrapper" class="h-full w-full overflow-auto gradient-bg grid-pattern"><!-- Navigation -->
+   <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-black/30 border-b border-emerald-500/20">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+     <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center"><span class="text-black font-bold text-xl">F</span>
+      </div><span class="mono text-emerald-400 font-bold text-lg">Function<span class="text-white">Devs</span></span>
+     </div>
+     <div class="flex gap-6"><a href="#about" class="text-gray-300 hover:text-emerald-400 transition-colors">About</a> <a href="#games" class="text-gray-300 hover:text-emerald-400 transition-colors">Games</a> <a href="#tech" class="text-gray-300 hover:text-emerald-400 transition-colors">Tech</a>
+     </div>
+    </div>
+   </nav><!-- Hero Section -->
+   <section class="min-h-screen flex items-center justify-center px-6 pt-20 relative overflow-hidden"><!-- Floating Elements -->
+    <div class="absolute top-32 left-10 float-animation opacity-20">
+     <svg width="60" height="60" viewbox="0 0 24 24" fill="none" stroke="#00ff88" stroke-width="1"><polygon points="12,2 22,8.5 22,15.5 12,22 2,15.5 2,8.5" />
+     </svg>
+    </div>
+    <div class="absolute top-40 right-20 float-animation-delayed opacity-20">
+     <svg width="40" height="40" viewbox="0 0 24 24" fill="none" stroke="#00d4ff" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2" />
+     </svg>
+    </div>
+    <div class="absolute bottom-40 left-20 float-animation opacity-20">
+     <svg width="50" height="50" viewbox="0 0 24 24" fill="none" stroke="#ff6b6b" stroke-width="1"><circle cx="12" cy="12" r="10" />
+     </svg>
+    </div>
+    <div class="text-center max-w-4xl relative z-10">
+     <div class="slide-up"><span class="mono text-emerald-400 text-sm tracking-widest uppercase mb-4 block">&lt;game_studio&gt;</span>
+     </div>
+     <h1 id="hero-title" class="text-6xl md:text-8xl font-bold mb-6 slide-up-delay-1"><span class="bg-gradient-to-r from-emerald-400 via-cyan-400 to-purple-500 bg-clip-text text-transparent"> FunctionDevs </span></h1>
+     <p id="hero-subtitle" class="text-xl md:text-2xl text-gray-400 mb-8 slide-up-delay-2">Crafting <span class="text-emerald-400 mono">browser-based games</span> with pure HTML, CSS &amp; JavaScript magic ✨</p>
+     <div class="flex flex-col sm:flex-row gap-4 justify-center slide-up-delay-3"><a id="cta-button" href="https://tgamesyoutube.itch.io/" target="_blank" rel="noopener noreferrer" class="px-8 py-4 bg-gradient-to-r from-emerald-500 to-cyan-500 text-black font-bold rounded-xl hover:from-emerald-400 hover:to-cyan-400 transition-all pulse-glow flex items-center justify-center gap-2"> 🎮 Play Our Games 
+       <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17" />
+       </svg></a> <a href="#about" class="px-8 py-4 border-2 border-emerald-500/50 text-emerald-400 font-bold rounded-xl hover:bg-emerald-500/10 transition-all"> Learn More </a>
+     </div>
+     <div class="slide-up-delay-3 mt-6"><span class="mono text-emerald-400 text-sm tracking-widest uppercase">&lt;/game_studio&gt;</span>
+     </div>
+    </div><!-- Scroll Indicator -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+     <svg width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="#00ff88" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7" />
+     </svg>
+    </div>
+   </section><!-- About Section -->
+   <section id="about" class="py-24 px-6">
+    <div class="max-w-6xl mx-auto">
+     <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div><span class="mono text-emerald-400 text-sm tracking-widest uppercase mb-4 block">// About Us</span>
+       <h2 id="about-heading" class="text-4xl md:text-5xl font-bold text-white mb-6">Who We Are</h2>
+       <p id="about-text" class="text-gray-400 text-lg leading-relaxed mb-6">We're <span class="text-emerald-400 font-semibold">FunctionDevs</span> — a passionate team of game developers who believe that amazing gaming experiences don't need heavy engines or complex frameworks.</p>
+       <p class="text-gray-400 text-lg leading-relaxed mb-6">Using the power of <span class="mono text-cyan-400">HTML</span>, <span class="mono text-purple-400">CSS</span>, and <span class="mono text-yellow-400">JavaScript</span>, we craft games that run directly in your browser — no downloads, no installations, just pure fun.</p>
+       <div class="flex gap-4">
+        <div class="px-4 py-2 bg-emerald-500/10 border border-emerald-500/30 rounded-lg"><span class="mono text-emerald-400 text-sm">100% Browser-Based</span>
+        </div>
+        <div class="px-4 py-2 bg-cyan-500/10 border border-cyan-500/30 rounded-lg"><span class="mono text-cyan-400 text-sm">Free to Play</span>
+        </div>
+       </div>
+      </div>
+      <div class="relative"><!-- Code Window -->
+       <div class="bg-gray-900/80 rounded-2xl border border-emerald-500/30 overflow-hidden backdrop-blur-sm">
+        <div class="flex items-center gap-2 px-4 py-3 bg-black/40 border-b border-emerald-500/20">
+         <div class="w-3 h-3 rounded-full bg-red-500"></div>
+         <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+         <div class="w-3 h-3 rounded-full bg-green-500"></div><span class="mono text-gray-500 text-sm ml-2">game.js</span>
+        </div>
+        <div class="p-6 mono text-sm">
+         <p><span class="text-purple-400">const</span> <span class="text-cyan-400">developer</span> = {</p>
+         <p class="pl-4"><span class="text-emerald-400">name</span>: <span class="text-yellow-400">"FunctionDevs"</span>,</p>
+         <p class="pl-4"><span class="text-emerald-400">passion</span>: <span class="text-yellow-400">"Games"</span>,</p>
+         <p class="pl-4"><span class="text-emerald-400">tools</span>: [<span class="text-yellow-400">"HTML"</span>, <span class="text-yellow-400">"CSS"</span>, <span class="text-yellow-400">"JS"</span>],</p>
+         <p class="pl-4"><span class="text-emerald-400">mission</span>: <span class="text-yellow-400">"Make fun accessible"</span></p>
+         <p>};</p>
+         <p class="mt-4"><span class="text-purple-400">function</span> <span class="text-cyan-400">createGame</span>() {</p>
+         <p class="pl-4"><span class="text-purple-400">return</span> <span class="text-yellow-400">"✨ Magic ✨"</span>;</p>
+         <p>}</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Games Section -->
+   <section id="games" class="py-24 px-6 bg-black/30">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-16"><span class="mono text-emerald-400 text-sm tracking-widest uppercase mb-4 block">// Our Games</span>
+      <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Play Now on itch.io</h2>
+      <p class="text-gray-400 text-lg max-w-2xl mx-auto">All our games are available for free on itch.io. Click below to explore our collection and start playing instantly!</p>
+     </div>
+     <div class="grid md:grid-cols-3 gap-8"><!-- Game Card 1 -->
+      <div class="game-card bg-gradient-to-br from-gray-900/80 to-gray-800/50 rounded-2xl border border-emerald-500/20 overflow-hidden transition-all duration-300 hover:border-emerald-500/50 backdrop-blur-sm">
+       <div class="h-48 bg-gradient-to-br from-emerald-600/30 to-cyan-600/30 flex items-center justify-center"><span class="text-7xl">🎮</span>
+       </div>
+       <div class="p-6">
+        <h3 class="text-xl font-bold text-white mb-2">Browser Games</h3>
+        <p class="text-gray-400 text-sm mb-4">Explore our collection of HTML-based games that run smoothly in any browser.</p>
+        <div class="flex gap-2"><span class="px-2 py-1 bg-emerald-500/20 text-emerald-400 text-xs rounded mono">HTML5</span> <span class="px-2 py-1 bg-cyan-500/20 text-cyan-400 text-xs rounded mono">Canvas</span>
+        </div>
+       </div>
+      </div><!-- Game Card 2 -->
+      <div class="game-card bg-gradient-to-br from-gray-900/80 to-gray-800/50 rounded-2xl border border-purple-500/20 overflow-hidden transition-all duration-300 hover:border-purple-500/50 backdrop-blur-sm">
+       <div class="h-48 bg-gradient-to-br from-purple-600/30 to-pink-600/30 flex items-center justify-center"><span class="text-7xl">🚀</span>
+       </div>
+       <div class="p-6">
+        <h3 class="text-xl font-bold text-white mb-2">Instant Play</h3>
+        <p class="text-gray-400 text-sm mb-4">No downloads required. Jump straight into the action with zero wait time.</p>
+        <div class="flex gap-2"><span class="px-2 py-1 bg-purple-500/20 text-purple-400 text-xs rounded mono">Fast</span> <span class="px-2 py-1 bg-pink-500/20 text-pink-400 text-xs rounded mono">Free</span>
+        </div>
+       </div>
+      </div><!-- Game Card 3 -->
+      <div class="game-card bg-gradient-to-br from-gray-900/80 to-gray-800/50 rounded-2xl border border-yellow-500/20 overflow-hidden transition-all duration-300 hover:border-yellow-500/50 backdrop-blur-sm">
+       <div class="h-48 bg-gradient-to-br from-yellow-600/30 to-orange-600/30 flex items-center justify-center"><span class="text-7xl">⭐</span>
+       </div>
+       <div class="p-6">
+        <h3 class="text-xl font-bold text-white mb-2">More Coming</h3>
+        <p class="text-gray-400 text-sm mb-4">We're always working on new experiences. Follow us for updates!</p>
+        <div class="flex gap-2"><span class="px-2 py-1 bg-yellow-500/20 text-yellow-400 text-xs rounded mono">New</span> <span class="px-2 py-1 bg-orange-500/20 text-orange-400 text-xs rounded mono">Updates</span>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="text-center mt-12"><a href="https://tgamesyoutube.itch.io/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-red-500 to-pink-500 text-white font-bold rounded-xl hover:from-red-400 hover:to-pink-400 transition-all text-lg">
+       <svg width="28" height="28" viewbox="0 0 24 24" fill="currentColor"><path d="M3.13 1.338C2.08 1.96 1.5 2.985 1.5 4.057v15.886c0 1.072.58 2.097 1.63 2.72l7.5 4.33c.63.363 1.41.363 2.04 0l7.5-4.33c1.05-.623 1.63-1.648 1.63-2.72V4.057c0-1.072-.58-2.097-1.63-2.72l-7.5-4.33a2.04 2.04 0 0 0-2.04 0l-7.5 4.33z" />
+       </svg> Visit Our itch.io Page 
+       <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17" />
+       </svg></a>
+     </div>
+    </div>
+   </section><!-- Tech Section -->
+   <section id="tech" class="py-24 px-6">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-16"><span class="mono text-emerald-400 text-sm tracking-widest uppercase mb-4 block">// Our Stack</span>
+      <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Built with Web Tech</h2>
+      <p class="text-gray-400 text-lg max-w-2xl mx-auto">We harness the power of modern web technologies to create games that are accessible to everyone.</p>
+     </div>
+     <div class="grid md:grid-cols-3 gap-8"><!-- HTML -->
+      <div class="text-center p-8 rounded-2xl bg-gradient-to-br from-orange-500/10 to-red-500/10 border border-orange-500/20">
+       <div class="w-20 h-20 mx-auto mb-6 rounded-xl bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center"><span class="text-4xl font-bold text-white">&lt;/&gt;</span>
+       </div>
+       <h3 class="text-2xl font-bold text-white mb-3">HTML5</h3>
+       <p class="text-gray-400">The backbone of our games. Semantic markup and Canvas API for rendering.</p>
+      </div><!-- CSS -->
+      <div class="text-center p-8 rounded-2xl bg-gradient-to-br from-blue-500/10 to-purple-500/10 border border-blue-500/20">
+       <div class="w-20 h-20 mx-auto mb-6 rounded-xl bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center"><span class="text-4xl font-bold text-white">#</span>
+       </div>
+       <h3 class="text-2xl font-bold text-white mb-3">CSS3</h3>
+       <p class="text-gray-400">Stunning visuals and smooth animations that bring games to life.</p>
+      </div><!-- JavaScript -->
+      <div class="text-center p-8 rounded-2xl bg-gradient-to-br from-yellow-500/10 to-amber-500/10 border border-yellow-500/20">
+       <div class="w-20 h-20 mx-auto mb-6 rounded-xl bg-gradient-to-br from-yellow-500 to-amber-500 flex items-center justify-center"><span class="text-4xl font-bold text-black">JS</span>
+       </div>
+       <h3 class="text-2xl font-bold text-white mb-3">JavaScript</h3>
+       <p class="text-gray-400">The engine that powers game logic, physics, and interactivity.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- CTA Section -->
+   <section class="py-24 px-6 bg-gradient-to-r from-emerald-900/30 to-cyan-900/30">
+    <div class="max-w-4xl mx-auto text-center">
+     <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Ready to Play?</h2>
+     <p class="text-gray-400 text-xl mb-8">Head over to our itch.io page and dive into our collection of browser-based games!</p><a href="https://tgamesyoutube.itch.io/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-10 py-5 bg-gradient-to-r from-emerald-500 to-cyan-500 text-black font-bold rounded-xl hover:from-emerald-400 hover:to-cyan-400 transition-all text-xl pulse-glow"> 🎮 Play Now on itch.io 
+      <svg width="24" height="24" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17" />
+      </svg></a>
+    </div>
+   </section><!-- Footer -->
+   <footer class="py-12 px-6 border-t border-emerald-500/20">
+    <div class="max-w-6xl mx-auto">
+     <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+      <div class="flex items-center gap-3">
+       <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center"><span class="text-black font-bold text-xl">F</span>
+       </div><span class="mono text-emerald-400 font-bold">Function<span class="text-white">Devs</span></span>
+      </div>
+      <p class="text-gray-500 text-sm mono">© 2024 FunctionDevs. Made with ❤️ and &lt;code/&gt;</p><a href="https://tgamesyoutube.itch.io/" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 transition-colors flex items-center gap-2"> <span>itch.io</span>
+       <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17" />
+       </svg></a>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      hero_title: "FunctionDevs",
+      hero_subtitle: "Crafting browser-based games with pure HTML, CSS & JavaScript magic ✨",
+      about_heading: "Who We Are",
+      about_text: "We're FunctionDevs — a passionate team of game developers who believe that amazing gaming experiences don't need heavy engines or complex frameworks.",
+      cta_button_text: "Play Our Games",
+      primary_color: "#10b981",
+      secondary_color: "#0a0a0f",
+      text_color: "#9ca3af",
+      accent_color: "#06b6d4",
+      button_color: "#10b981",
+      font_family: "Outfit",
+      font_size: 16
+    };
+
+    async function onConfigChange(config) {
+      const heroTitle = document.getElementById('hero-title');
+      const heroSubtitle = document.getElementById('hero-subtitle');
+      const aboutHeading = document.getElementById('about-heading');
+      const aboutText = document.getElementById('about-text');
+      const ctaButton = document.getElementById('cta-button');
+
+      if (heroTitle) {
+        heroTitle.innerHTML = `<span class="bg-gradient-to-r from-emerald-400 via-cyan-400 to-purple-500 bg-clip-text text-transparent">${config.hero_title || defaultConfig.hero_title}</span>`;
+      }
+      
+      if (heroSubtitle) {
+        heroSubtitle.innerHTML = (config.hero_subtitle || defaultConfig.hero_subtitle).replace(
+          /browser-based games/g, 
+          '<span class="text-emerald-400 mono">browser-based games</span>'
+        );
+      }
+      
+      if (aboutHeading) {
+        aboutHeading.textContent = config.about_heading || defaultConfig.about_heading;
+      }
+      
+      if (aboutText) {
+        aboutText.innerHTML = (config.about_text || defaultConfig.about_text).replace(
+          /FunctionDevs/g,
+          '<span class="text-emerald-400 font-semibold">FunctionDevs</span>'
+        );
+      }
+      
+      if (ctaButton) {
+        const buttonText = config.cta_button_text || defaultConfig.cta_button_text;
+        ctaButton.innerHTML = `🎮 ${buttonText} <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>`;
+      }
+
+      // Apply font
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      document.body.style.fontFamily = `${fontFamily}, Outfit, sans-serif`;
+      
+      // Apply font size scaling
+      const baseSize = config.font_size || defaultConfig.font_size;
+      document.documentElement.style.fontSize = `${baseSize}px`;
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.secondary_color || defaultConfig.secondary_color,
+            set: (value) => {
+              config.secondary_color = value;
+              window.elementSdk.setConfig({ secondary_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.primary_color || defaultConfig.primary_color,
+            set: (value) => {
+              config.primary_color = value;
+              window.elementSdk.setConfig({ primary_color: value });
+            }
+          },
+          {
+            get: () => config.accent_color || defaultConfig.accent_color,
+            set: (value) => {
+              config.accent_color = value;
+              window.elementSdk.setConfig({ accent_color: value });
+            }
+          },
+          {
+            get: () => config.button_color || defaultConfig.button_color,
+            set: (value) => {
+              config.button_color = value;
+              window.elementSdk.setConfig({ button_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => {
+            config.font_family = value;
+            window.elementSdk.setConfig({ font_family: value });
+          }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => {
+            config.font_size = value;
+            window.elementSdk.setConfig({ font_size: value });
+          }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["hero_title", config.hero_title || defaultConfig.hero_title],
+        ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+        ["about_heading", config.about_heading || defaultConfig.about_heading],
+        ["about_text", config.about_text || defaultConfig.about_text],
+        ["cta_button_text", config.cta_button_text || defaultConfig.cta_button_text]
+      ]);
+    }
+
+    // Initialize SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+
+    // Smooth scroll for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9caa4940a6b950f1',t:'MTc3MDU0NDg5MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
